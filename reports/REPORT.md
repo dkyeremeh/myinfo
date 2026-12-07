@@ -1,5 +1,16 @@
 # Myinfo — Project Report
 
+Desmond Kojo Kyeremeh
+MSc Software Engineering
+Blekinge Institute of Technology
+Karlskrona, Sweden
+eldekyfin@gmail.com
+
+Course: Applied Cloud Computing and Big Data
+Assignment: Build Something
+
+---
+
 ## 1. Software Description
 
 **Myinfo** is a demo application for exploring a user's digital footprint. After a user
@@ -22,9 +33,7 @@ run as single replicas, which meets the assignment's database requirement.
 
 ```mermaid
 flowchart LR
-    subgraph outside[Outside the cluster]
-        browser(["Browser"])
-    end
+    browser(["Browser"])
 
     subgraph k8s["Kubernetes cluster"]
         subgraph authGroup["auth product"]
@@ -47,10 +56,13 @@ flowchart LR
     myinfoUi -->|REST, JWT| myinfoApi
     authApi --> authDb
     myinfoApi --> myinfoDb
-    authApi -->|"POST /internal/scan\n(x-internal-api-key)"| myinfoApi
-    myinfoApi -->|"POST /scan\n(x-internal-api-key)"| scanner
-    scanner -->|"POST /internal/scan-result\n(x-internal-api-key)"| myinfoApi
+    authApi -->|POST /internal/scan| myinfoApi
+    myinfoApi -->|POST /scan| scanner
+    scanner -->|POST /internal/scan-result| myinfoApi
 ```
+
+All three service-to-service calls shown above (the `/internal/scan`, `/scan`, and
+`/internal/scan-result` edges) carry the shared `x-internal-api-key` header; see section 3.2.
 
 ### 2.2 Component responsibilities and their mapping to microservices
 

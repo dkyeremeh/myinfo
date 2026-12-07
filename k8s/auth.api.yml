@@ -32,7 +32,7 @@ spec:
                   key: JWT_SECRET
           resources:
             limits:
-              memory: "256Mi"
+              memory: "512Mi"
               cpu: "500m"
           ports:
             - containerPort: 5050
